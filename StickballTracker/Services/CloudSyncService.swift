@@ -699,6 +699,10 @@ class CloudSyncService: ObservableObject {
         } else if team2Score > team1Score {
             game.winnerId = game.team2Id
             game.loserId = game.team1Id
+        } else {
+            // Tied scores — home team (team1) advances as a fallback
+            game.winnerId = game.team1Id
+            game.loserId = game.team2Id
         }
 
         tournament.tiers[tierIndex].games[gameIdx] = game

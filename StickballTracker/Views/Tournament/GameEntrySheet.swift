@@ -285,6 +285,14 @@ struct GameEntrySheet: View {
                             }
                             .buttonStyle(AztecButtonStyle())
                             .padding(.top, 8)
+                            .disabled(team1Score == team2Score)
+
+                            if team1Score == team2Score {
+                                Text("Scores cannot be tied — play until there's a winner")
+                                    .font(AztecTheme.sfProBold(size: 12))
+                                    .foregroundColor(AztecTheme.hotPink)
+                                    .multilineTextAlignment(.center)
+                            }
                         }
                     }
                     .padding()
