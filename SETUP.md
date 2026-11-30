@@ -47,7 +47,7 @@ npm install -g firebase-tools
 firebase login
 
 # 3. From the repo root, deploy the rules to your project:
-firebase deploy --only firestore:rules --project galactics-ae662
+firebase deploy --only firestore:rules --project galactics-f8fc1
 ```
 
 Or paste the contents of `firestore.rules` directly into the Firebase Console

@@ -108,25 +108,31 @@ enum AztecTheme {
     }
 
     /// Futura Bold — game info, player stats, body text
-    static func sfProBold(size: CGFloat) -> Font {
+    static func futuraBold(size: CGFloat) -> Font {
         Font.custom("Futura-Bold", size: size)
     }
 
     /// Futura Medium — secondary body text
-    static func sfProMedium(size: CGFloat) -> Font {
+    static func futuraMedium(size: CGFloat) -> Font {
         Font.custom("Futura-Medium", size: size)
     }
 
     /// Futura Regular — lighter text
-    static func sfProRegular(size: CGFloat) -> Font {
+    static func futuraRegular(size: CGFloat) -> Font {
         Font.custom("Futura-Medium", size: size)
     }
 
-    // Font aliases — all now use SF Pro Bold (no italics)
-    static func jazzFont(size: CGFloat) -> Font { sfProBold(size: size * 2) }
-    static func jazzBody(size: CGFloat) -> Font { sfProMedium(size: size * 2) }
-    static func jazzLight(size: CGFloat) -> Font { sfProRegular(size: size * 2) }
-    static func impact(size: CGFloat) -> Font { sfProBold(size: size * 2) }
+    @available(*, deprecated, renamed: "futuraBold")
+    static func sfProBold(size: CGFloat) -> Font { futuraBold(size: size) }
+    @available(*, deprecated, renamed: "futuraMedium")
+    static func sfProMedium(size: CGFloat) -> Font { futuraMedium(size: size) }
+    @available(*, deprecated, renamed: "futuraRegular")
+    static func sfProRegular(size: CGFloat) -> Font { futuraRegular(size: size) }
+
+    static func jazzFont(size: CGFloat) -> Font { futuraBold(size: size * 2) }
+    static func jazzBody(size: CGFloat) -> Font { futuraMedium(size: size * 2) }
+    static func jazzLight(size: CGFloat) -> Font { futuraRegular(size: size * 2) }
+    static func impact(size: CGFloat) -> Font { futuraBold(size: size * 2) }
     static func typewriter(size: CGFloat) -> Font { sfProMedium(size: size * 2) }
     static func typewriterBold(size: CGFloat) -> Font { sfProBold(size: size * 2) }
     static func handwritten(size: CGFloat) -> Font { hobbsFont(size: size) }
